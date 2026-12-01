@@ -5,6 +5,10 @@ Dr. Pranay Jha · Neevalay Publications
 
 Companion files for the book's sixteen hands-on labs (Part VII). Every file here is taken from the book's own code, so it matches the printed pages. Read the lab in the book first: it explains each step, the result to expect and the numbers to record.
 
+## No GPU? Try the labs in your browser
+
+The [lab simulator](https://drpranayjha.com/tools/mastering-ai-infrastructure-labs/) walks through all sixteen labs with the same commands and the results measured for the book. Nothing to install and no GPU needed. It replays recorded results, so run the labs for real with the files here when you can.
+
 ## What you need
 
 - One rented GPU VM with a full Ubuntu install and root access (most labs: one NVIDIA L40S, 48 GB)
