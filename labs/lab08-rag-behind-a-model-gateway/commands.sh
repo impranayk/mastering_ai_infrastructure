@@ -7,4 +7,4 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install openai psycopg[binary] pypdf "mcp[cli]"
 echo $LITELLM_KEY        # still set from 8.1? if not, export it again
 python ingest.py
-python app.py "What is the warranty period for the X200?"
+python app.py "How much GPU memory does a 70B model need at FP8, and why?"

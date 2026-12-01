@@ -1,2 +1,2 @@
-{"question": "What is the warranty period for the X200?", "expected": "24 months", "source": "x200-manual.pdf"}
-{"question": "Who won the 1998 World Cup?", "expected": "I don't know based on the documents", "source": "none"}
+{"question": "What does MCP stand for?", "expected": "Model Context Protocol", "source": "ch12-agents-safety-and-evaluation.txt"}
+{"question": "Who won the 2022 football World Cup?", "expected": "I don't know based on the documents", "source": "none"}
