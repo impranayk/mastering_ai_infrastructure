@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Test · Mastering AI Infrastructure</title>
+<meta name="description" content="Test yourself on every chapter of Mastering AI Infrastructure by Dr. Pranay Jha: multiple-choice questions that explain every answer, show the formulas and point to the section to read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="test.css?v=3">
+<link rel="stylesheet" href="chrome.css?v=2">
+</head>
+<body>
+<!--chrome:head-->
+<div class="dpj-strip"><div class="dpj-in"><a href="https://drpranayjha.com/">&larr; drpranayjha.com</a>
+  <a class="dpj-sub" href="https://drpranayjha.com/newsletter/">Subscribe</a></div></div>
+<header class="dpj-mast"><div class="dpj-in">
+  <a class="dpj-logo" href="https://drpranayjha.com/"><img src="https://drpranayjha.com/wp-content/uploads/2026/05/cropped-cropped-Logo-180x180.png" alt="" width="46" height="46">
+    <span><span class="k1">JOURNAL OF</span><span class="k2">Intelligent Infrastructure</span>
+    <span class="k3">Insights for the Modern Datacenter Era <b>· by Dr Pranay Jha</b></span></span></a>
+  <a class="dpj-btn" href="https://drpranayjha.com/all-series/">Explore the guides</a>
+</div></header>
+<nav class="dpj-nav" aria-label="Site"><div class="dpj-in">
+  <a href="https://drpranayjha.com/">Home</a><a href="https://drpranayjha.com/category/vmware-cloud/">VMware &amp; Cloud</a><div class="dd" tabindex="0"><span>AI Stack</span><div class="dd-menu"><a href="https://drpranayjha.com/aws-generative-ai-complete-guide/">AWS Gen AI Series</a><a href="https://drpranayjha.com/azure-generative-ai-complete-guide/">Azure Gen AI Series</a><a href="https://drpranayjha.com/google-cloud-generative-ai-complete-guide/">Google Cloud Gen AI Series</a><a href="https://drpranayjha.com/ibm-watsonx-generative-ai-complete-guide/">IBM watsonx Gen AI Series</a><a href="https://drpranayjha.com/ai-engineering-complete-guide/">AI Engineering Series</a><a href="https://drpranayjha.com/data-science-complete-guide/">Data Science Series</a><a href="https://drpranayjha.com/data-analyst-complete-guide/">Data Analyst Series</a><a href="https://drpranayjha.com/nvidia-ai-complete-guide/">NVIDIA AI Series</a><a href="https://drpranayjha.com/hugging-face-complete-guide/">Hugging Face Series</a><a href="https://drpranayjha.com/vmware-private-ai-complete-guide/">Private AI Series</a><a href="https://drpranayjha.com/generative-ai-complete-guide/">GenAI Series</a></div></div>
+  <a href="https://drpranayjha.com/category/thought-leadership/">Insights</a><div class="dd" tabindex="0"><span>Tools</span><div class="dd-menu"><a href="https://drpranayjha.com/ask-drjhagpt/">Ask DrJhaGPT</a><a href="https://drpranayjha.com/tools/drjhagpt-pro.html">DrJhaGPT Pro</a><a href="https://drpranayjha.com/tools/ai-sizing-tool/">AI Infra Calculator</a><a href="https://drpranayjha.com/tools/llm-rag-cost-calculator/">LLM and RAG Cost Calculator</a><a href="https://drpranayjha.com/tools/mastering-ai-infrastructure-labs/">Book lab simulator</a><a href="https://drpranayjha.com/tools/mastering-ai-infrastructure-self-test/">Book self-test</a></div></div>
+  <a href="https://drpranayjha.com/about/">About</a><a href="https://drpranayjha.com/contact/">Contact Me</a>
+</div></nav>
+<div class="book-bar"><div class="dpj-in">
+  <a class="bb-title" href="/mastering-ai-infrastructure/"><span class="bb-k">Mastering <em>AI</em> Infrastructure</span>
+    <span class="bb-s">by <b>Dr. Pranay Jha</b> · Self-test</span></a>
+  <nav class="bb-tabs" aria-label="Book"><a href="/mastering-ai-infrastructure/">About the book</a><a href="/tools/mastering-ai-infrastructure-labs/">Lab simulator</a><a href="/tools/mastering-ai-infrastructure-self-test/" class=on aria-current=page>Self-test</a><a href="https://github.com/impranayk/mastering_ai_infrastructure" target=_blank rel=noopener>Lab files</a></nav>
+</div></div>
+<!--/chrome:head-->
+
+<main class="wrap" id="home">
+  <section class="hero">
+    <h1>Test yourself, chapter by chapter</h1>
+    <p>One test for every chapter of the book and for the labs, <span id="total">hundreds of</span> questions in all, covering
+      each section in turn. Choose an answer to see at once whether it is right, why, why each of the other answers is
+      wrong, the formula behind any calculation, and which section of the book to read for more.</p>
+    <p class="hero-note">When you finish a Part, try its mixed test: questions drawn from all its chapters. Your best scores are
+      kept in this browser only; nothing is sent anywhere.</p>
+  </section>
+  <div id="parts"></div>
+</main>
+
+<main class="wrap quiz" id="quiz" hidden>
+  <div class="q-head">
+    <div>
+      <div class="q-part" id="q-part"></div>
+      <div class="q-title" id="q-title"></div>
+      <div class="q-count" id="q-count"></div>
+    </div>
+    <button class="ghost" data-home>All tests</button>
+  </div>
+  <div class="bar"><span id="bar"></span></div>
+  <section class="q-card" id="q-card" aria-live="polite"></section>
+</main>
+
+<main class="wrap quiz" id="result" hidden></main>
+
+<!--chrome:foot-->
+<footer class="dpj-foot">
+  <div class="ft-book">
+    <a href="/mastering-ai-infrastructure/"><img src="https://drpranayjha.com/wp-content/uploads/2026/11/mastering-ai-infrastructure-cover.jpg" alt="Front cover of Mastering AI Infrastructure by Dr. Pranay Jha" width="96" height="137"></a>
+    <div>
+      <div class="ft-k">Mastering <em>AI</em> Infrastructure</div>
+      <div class="ft-sub">Design, Build and Run GPU Platforms for AI Workloads, with Hands-On Labs</div>
+      <div class="ft-by">By <b>Dr. Pranay Jha</b> · Neevalay Publications. The questions follow the book section by section; some numbers are changed so you work them out again.</div>
+      <div class="ft-links"><a href="/mastering-ai-infrastructure/">About the book</a><a href="/tools/mastering-ai-infrastructure-labs/">Lab simulator</a><a href="/tools/mastering-ai-infrastructure-self-test/">Self-test</a>
+        <a href="https://github.com/impranayk/mastering_ai_infrastructure" target="_blank" rel="noopener">Lab files on GitHub</a><a href="/book-feedback/">Report a mistake</a></div>
+    </div>
+  </div>
+  <div class="ft-site">
+    <nav class="ft-nav" aria-label="Site footer"><a href="https://drpranayjha.com/">Home</a><a href="https://drpranayjha.com/category/vmware-cloud/">VMware &amp; Cloud</a>
+      <a href="https://drpranayjha.com/all-series/">AI Stack</a><a href="https://drpranayjha.com/category/thought-leadership/">Insights</a>
+      <a href="https://drpranayjha.com/about/">About</a><a href="https://drpranayjha.com/contact/">Contact Me</a></nav>
+    <div class="ft-copy">Copyright © 2026 Dr. Pranay Jha. All rights reserved.</div>
+  </div>
+</footer>
+<!--/chrome:foot-->
+
+<script src="questions.js?v=3"></script>
+<script src="test.js?v=2"></script>
+</body>
+</html>

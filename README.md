@@ -9,6 +9,10 @@ Companion files for the book's sixteen hands-on labs (Part VII). Every file here
 
 The [lab simulator](https://drpranayjha.com/tools/mastering-ai-infrastructure-labs/) walks through all sixteen labs with the same commands and the results measured for the book. Nothing to install and no GPU needed. It replays recorded results, so run the labs for real with the files here when you can.
 
+## Test yourself
+
+The [self-test](https://drpranayjha.com/tools/mastering-ai-infrastructure-self-test/) has a test for every chapter and for the labs, with the reason behind every answer and the section of the book to read again. Its source is in [self-test](self-test/).
+
 ## What you need
 
 - One rented GPU VM with a full Ubuntu install and root access (most labs: one NVIDIA L40S, 48 GB)
@@ -66,4 +70,4 @@ Report it on the [book feedback page](https://drpranayjha.com/book-feedback) (no
 
 ## Licence
 
-The code and configuration files in this repository are released under the MIT licence (see [LICENSE](LICENSE)). The book's text, figures and exercises are not included and remain © Dr. Pranay Jha, all rights reserved.
+The code and configuration files in this repository are released under the MIT licence (see [LICENSE](LICENSE)). The book's text, figures and exercises are not included and remain © Dr. Pranay Jha, all rights reserved. The self-test's code is under the MIT licence too; its questions and explanations are © Dr. Pranay Jha, all rights reserved.

@@ -2,6 +2,10 @@
 
 Changes to tools and versions after the book went to print, and corrections to the labs. Newest first.
 
+## Online self-test
+
+A self-test for every chapter and for the labs is now at https://drpranayjha.com/tools/mastering-ai-infrastructure-self-test/ , with its source in the [self-test](self-test/) folder. The lab files are unchanged.
+
 ## Version pins: Lab 4 (Helm) and Lab 8 (MCP SDK)
 
 Two installs now pin the versions the labs were tested with, so a new release cannot change them under you. Lab 4 installs Helm with `bash -s -- --version v4.3.1`, and Lab 8 installs `"mcp[cli]>=2.3,<3"`, which Lab 10 also uses. Nothing else in the lab files changed.
