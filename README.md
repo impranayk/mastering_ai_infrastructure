@@ -3,6 +3,8 @@
 **Design, Build and Run GPU Platforms for AI Workloads, with Hands-On Labs**  
 Dr. Pranay Jha · Neevalay Publications
 
+**Get the book:** [paperback](https://www.amazon.com/dp/8168585771) or [Kindle e-book](https://www.amazon.com/dp/B0GYL3QMLJ) on Amazon · [book page](https://drpranayjha.com/mastering-ai-infrastructure/)
+
 Companion files for the book's sixteen hands-on labs (Part VII). Every file here is taken from the book's own code, so it matches the printed pages. Read the lab in the book first: it explains each step, the result to expect and the numbers to record.
 
 ## No GPU? Try the labs in your browser
