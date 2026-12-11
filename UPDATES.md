@@ -2,6 +2,10 @@
 
 Changes to tools and versions after the book went to print, and corrections to the labs. Newest first.
 
+## Version pins: Lab 4 (Helm) and Lab 8 (MCP SDK)
+
+Two installs now pin the versions the labs were tested with, so a new release cannot change them under you. Lab 4 installs Helm with `bash -s -- --version v4.3.1`, and Lab 8 installs `"mcp[cli]>=2.3,<3"`, which Lab 10 also uses. Nothing else in the lab files changed.
+
 ## Correction: Lab 7, section 7.1
 
 The noisy-neighbour table and the field note call the response times "p95 TTFT". They are **median** TTFT: the benchmark in that run printed the median (445, 603 and 895 ms). The comparison holds, because all three are medians. If you run the full Lab 3 command, your p95 will be higher (606 ms at 8 users on a whole L40S). Corrected in later printings.

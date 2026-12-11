@@ -4,7 +4,7 @@
 
 # --- Run it
 python3 -m venv .venv && . .venv/bin/activate
-pip install openai psycopg[binary] pypdf "mcp[cli]"
+pip install openai psycopg[binary] pypdf "mcp[cli]>=2.3,<3"
 echo $LITELLM_KEY        # still set from 8.1? if not, export it again
 python ingest.py
 python app.py "How much GPU memory does a 70B model need at FP8, and why?"

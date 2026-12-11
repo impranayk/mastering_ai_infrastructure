@@ -10,7 +10,7 @@ mkdir -p ~/.kube && cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
 kubectl get nodes -o wide
 sudo grep -i nvidia /var/lib/rancher/k3s/agent/etc/containerd/config.toml   # runtime detected?
 kubectl get runtimeclass                                                     # 'nvidia' listed
-curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash -s -- --version v4.3.1
 helm version
 
 # --- kube-prometheus-stack (the two selector settings let it pick up monitors from any release)
