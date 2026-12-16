@@ -43,18 +43,22 @@ The [self-test](https://drpranayjha.com/tools/mastering-ai-infrastructure-self-t
 | 14 | [Fine-tune a model with LoRA (optional)](labs/lab14-fine-tune-a-model-with-lora/) | `commands.sh`, `make_tickets.py`, `train.py`, `eval_tickets.py` |
 | 15 | [Two GPUs: split the model or copy it? (optional)](labs/lab15-two-gpus-split-the-model-or-copy-it/) | `commands.sh` |
 
+`bench.sh` holds the benchmark command several labs use (Section 22.8): load it with `. bench.sh`.
+
 ## Versions tested for the first edition
 
 | Component | Version |
 |---|---|
-| Ubuntu | 24.04 LTS (22.04 works with the changes noted in Lab 1) |
-| NVIDIA driver | R580 long-term branch |
-| vLLM | v0.30.0 container |
-| k3s (Kubernetes) | v1.36.5+k3s1 |
-| NVIDIA GPU Operator | Helm chart, driver and toolkit pre-installed |
-| KServe | 0.21, Standard mode |
-| KEDA | 2.21 |
+| Ubuntu | 24.04 LTS, or 22.04 (standard support ends May 2027) |
+| NVIDIA driver | R580 (with R570, use the `vllm/vllm-openai:v0.30.0-cu129` image) |
+| vLLM | v0.30.0 container (from v0.34 the default `--gpu-memory-utilization` is 1.0) |
+| k3s (Kubernetes) | v1.36.5+k3s1 (Kubernetes 1.36 reaches end of life in June 2027) |
+| NVIDIA GPU Operator | v26.7.1 Helm chart, driver and toolkit pre-installed |
+| Helm | v4.3.1 |
+| KServe | v0.21.0, Standard mode |
+| KEDA | 2.21.0 |
 | Kueue | 0.20.0 |
+| MCP Inspector (Lab 10) | needs Node.js 24, or 22.23.4 and later; ports 6274 and 6275 |
 | CUDA image for NCCL tests | nvidia/cuda:12.8.1-devel-ubuntu22.04 |
 | Models | Qwen2.5-7B-Instruct (most labs), Qwen2.5-32B-Instruct and its AWQ version (Lab 15) |
 

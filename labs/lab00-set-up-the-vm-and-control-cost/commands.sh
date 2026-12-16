@@ -9,3 +9,9 @@ sudo NEEDRESTART_MODE=a apt-get install -y git curl jq htop tmux python3-venv
 # Docker Engine (official convenience script; read it first if you prefer)
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER && newgrp docker
+docker run --rm hello-world          # Docker works without sudo
+
+# --- Get the lab files
+git clone https://github.com/impranayk/mastering_ai_infrastructure ~/mastering
+mkdir -p ~/lab && cd ~/lab
+# at the start of each lab, copy its files here, for example: cp ~/mastering/labs/lab05*/* ~/lab/

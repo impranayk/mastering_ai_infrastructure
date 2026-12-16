@@ -46,4 +46,26 @@ spec:
     image: nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0-ubuntu22.04
     resources: {limits: {nvidia.com/gpu: 1}}
 EOF
+kubectl wait --for=jsonpath='{.status.phase}'=Succeeded pod/cuda-vectoradd --timeout=5m
 kubectl logs cuda-vectoradd        # expect: Test PASSED
+
+# --- Two pods that each want the whole GPU
+for p in gpu-hold-1 gpu-hold-2; do
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: Pod
+metadata: {name: $p}
+spec:
+  restartPolicy: Never
+  containers:
+  - name: hold
+    image: nvidia/cuda:13.0.3-base-ubuntu24.04
+    command: [sleep, "600"]
+    resources: {limits: {nvidia.com/gpu: 1}}
+EOF
+done
+kubectl get pods                          # gpu-hold-2 stays Pending
+kubectl describe pod gpu-hold-2 | tail -5
+
+# --- Free the GPU for Lab 5
+kubectl delete pod cuda-vectoradd gpu-hold-1 gpu-hold-2 --ignore-not-found

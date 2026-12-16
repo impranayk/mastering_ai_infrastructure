@@ -91,11 +91,12 @@
     const others = q.opts.filter((o) => !o.ok && o !== pick);
     const last = pos === order.length - 1;
     $('#after').innerHTML = `<div class="explain">
-        <div class="verdict ${good ? 'yes' : 'no'}">${good ? 'Correct.' : 'Not quite.'}</div>
-        ${good ? '' : `<div class="ex-row no"><b>Your answer: ${rich(pick.text)}</b><p>${rich(pick.why)}</p></div>`}
-        <div class="ex-row yes"><b>${good ? 'Why it is right' : 'The right answer: ' + rich(ok.text)}</b><p>${rich(ok.why)}</p></div>
+        <div class="verdict ${good ? 'yes' : 'no'}">${good ? 'Right' : 'Not quite'}</div>
+        ${good ? `<div class="ex ans"><div class="lbl">The right answer</div><p><b>${rich(ok.text)}.</b> ${rich(ok.why)}</p></div>`
+               : `<div class="ex"><div class="lbl">Your answer</div><p><b>${rich(pick.text)}.</b> ${rich(pick.why)}</p></div>
+                  <div class="ex ans"><div class="lbl">The right answer</div><p><b>${rich(ok.text)}.</b> ${rich(ok.why)}</p></div>`}
         ${q.f ? `<div class="formula"><span>Formula</span><code>${esc(q.f)}</code></div>` : ''}
-        <div class="ex-others"><b>Why the ${good ? 'other answers are' : 'remaining answers are'} wrong</b>
+        <div class="ex-others"><div class="lbl">${good ? 'The other options' : 'The remaining options'}</div>
           <ul>${others.map((o) => `<li><span>${rich(o.text)}</span> ${rich(o.why)}</li>`).join('')}</ul></div>
         <div class="reread">Read more in the book: <b>${esc(where(q.s))}</b></div>
       </div>

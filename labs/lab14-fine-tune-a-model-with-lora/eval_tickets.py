@@ -7,5 +7,9 @@ for model in ("chat", "tickets"):
     for t in tests:
         out = llm.chat.completions.create(model=model, messages=t["prompt"],
                                           max_tokens=10, temperature=0)
-        right += out.choices[0].message.content.strip() == t["completion"][0]["content"]
+        got = out.choices[0].message.content.strip()
+        want = t["completion"][0]["content"]
+        right += got == want
+        if got != want:
+            print(f"  {model}: got {got!r}, expected {want!r}")
     print(f"{model:8} {right}/{len(tests)} correct")

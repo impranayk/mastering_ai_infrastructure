@@ -35,3 +35,7 @@ docker run -d --name vllm --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
   --lora-modules tickets=/root/.cache/huggingface/lora-tickets
 docker logs -f vllm      # wait for 'Application startup complete'
 curl -s localhost:8000/v1/models | jq -r '.data[].id'   # chat and tickets
+
+# --- Stop the server
+docker rm -f vllm
+# copy train.log and the adapter folder to your laptop first if you want them (scp)

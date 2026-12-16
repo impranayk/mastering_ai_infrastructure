@@ -24,7 +24,7 @@ services:
     volumes: ["pgdata:/var/lib/postgresql/data"]   # data survives a restart
   gateway:
     image: docker.litellm.ai/berriai/litellm:v1.103.10   # or a newer v1 tag from its releases page
-    command: --config /app/config.yaml --port 4000
+    command: --config /app/config.yaml --host 127.0.0.1 --port 4000   # host network: listen on this VM only
     environment: {LITELLM_MASTER_KEY: "${LITELLM_KEY}"}
     volumes: ["./litellm.yaml:/app/config.yaml"]
     network_mode: host

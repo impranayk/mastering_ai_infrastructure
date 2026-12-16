@@ -2,6 +2,27 @@
 
 Changes to tools and versions after the book went to print, and corrections to the labs. Newest first.
 
+## Steps that were easy to miss: Labs 0, 4, 8, 11, 12, 14 and 15
+
+- **Lab 0:** clone this repository on the VM and work in one folder, `~/lab`. Later labs reuse files from earlier ones.
+- **Lab 4:** wait for the test pod to finish before reading its log.
+- **Lab 8:** save `ingest.py` and `app.py` before the "Run it" block, and ask a question that your own documents answer.
+- **Lab 11:** the set-up now removes the KEDA pause from Lab 7 and waits until the model server is ready. In drill 1, run the cold test only after you have noted the warm time.
+- **Labs 12 and 15:** wait for each model server to finish loading before you run the benchmark. Lab 12 runs on a new VM, so load `bench.sh` first.
+- **Lab 14:** `eval_tickets.py` now prints each wrong answer.
+
+## Corrections: benchmark, Lab 6, Lab 11, Lab 12 and Lab 14
+
+- **`bench.sh`** now has `--seed $RANDOM`. Without it every run sent the same prompts, so a repeat could hit the prefix cache and look faster than it was. This affects Labs 6, 7 and 12.
+- **Lab 6:** GPU Operator v26.7.3 and later use new metric names. If `DCGM_FI_DEV_FB_USED` returns nothing, try `DCGM_FI_DEV_FB_USED_BYTES`, which reports bytes instead of MiB. The labs stay on v26.7.1.
+- **Lab 11, drill 5:** the comment said that the old pod keeps serving. The Deployment uses Recreate, so the old pod has already stopped and the drill causes an outage.
+- **Lab 12:** the driver does not report GPU-Util for a GPU in MIG mode. Use graphics engine activity instead.
+- **Lab 14, few-shot check:** add the three example tickets to `SYSTEM` in `make_tickets.py`, run that script again, then run `eval_tickets.py`.
+
+## Clearer lab steps (for the next printing)
+
+Steps the first printing gave only in sentences are now commands in `commands.sh`: Lab 5 (freeing the GPU for KServe, KEDA, the ServiceMonitor, a load test and clean-up), Lab 7 (applying `kueue-queues.yaml`, which now holds both teams' queues, and a copy of the Deployment at 0.45 memory instead of editing the original), Lab 8 (the start-up order, with the gateway key in a `.env` file), Lab 11 (set-up and drills 1 to 5) and Lab 12 (the isolation test and the GPU Operator install). Labs 4, 5, 6, 11 and 14 gain a clean-up step, and `bench.sh` holds one benchmark command for all labs. The versions table in the README now lists what to watch for in each version.
+
 ## Online self-test
 
 A self-test for every chapter and for the labs is now at https://drpranayjha.com/tools/mastering-ai-infrastructure-self-test/ , with its source in the [self-test](self-test/) folder. The lab files are unchanged.

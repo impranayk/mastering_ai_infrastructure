@@ -3,7 +3,7 @@
 # explains, checking each result; this is not a script to run in one go.
 
 # --- vLLM in Docker, bound to localhost only
-read -rs HF_TOKEN && export HF_TOKEN   # type this line, press Enter, THEN paste the token
+read -rsp "Hugging Face token: " HF_TOKEN; echo; export HF_TOKEN   # run this line on its own
 mkdir -p ~/.cache/huggingface
 docker run -d --name vllm --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface -e HF_TOKEN \

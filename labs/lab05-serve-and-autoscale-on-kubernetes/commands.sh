@@ -3,10 +3,15 @@
 # explains, checking each result; this is not a script to run in one go.
 
 # --- Deploy
-kubectl create secret generic hf --from-literal=token=$HF_TOKEN
+read -rsp "Hugging Face token: " HF_TOKEN; echo     # on its own line; see Secrets in the labs, Lab 0
+printf %s "$HF_TOKEN" | kubectl create secret generic hf --from-file=token=/dev/stdin
 kubectl apply -f vllm-deploy.yaml
-kubectl get pods -w
+kubectl get pods -w                       # Ctrl+C once the pod shows 1/1 Running
 kubectl port-forward svc/vllm 8000:8000 &      # then reuse the curl calls from Lab 2
+
+# --- Free the GPU and port 8000
+kill %1 2>/dev/null; pkill -f "port-forward svc/vllm"   # stop the 5.1 port-forward
+kubectl scale deploy/vllm --replicas=0                  # free the GPU for KServe
 
 # --- cert-manager and KServe 0.21 in Standard mode
 helm repo add jetstack https://charts.jetstack.io --force-update
@@ -33,7 +38,31 @@ kubectl get inferenceservice qwen -w
 kubectl get pods,svc -l serving.kserve.io/inferenceservice=qwen
 kubectl port-forward svc/qwen-predictor 8000:80 &      # check the service name and port listed above
 
+# --- What success looks like. My own run stopped before this point (Lessons, case 5).
+# NAME   URL                               READY   AGE
+# qwen                                     False   20s
+# qwen   http://qwen-default.example.com   True    6m40s
+
+# NAME                              READY   STATUS    RESTARTS   AGE
+# pod/qwen-predictor-5f8b9c7d6-wq4rt   1/1     Running   0          6m40s
+
+# --- Back to the plain Deployment, then KEDA and the ServiceMonitor
+pkill -f "port-forward svc/qwen-predictor"
+kubectl delete inferenceservice qwen
+kubectl scale deploy/vllm --replicas=1
+helm repo add kedacore https://kedacore.github.io/charts --force-update
+helm install keda kedacore/keda -n keda --create-namespace --version 2.21.0 --wait
+kubectl apply -f vllm-servicemonitor.yaml
+
 # --- Apply and check the scaler
 kubectl apply -f scaledobject.yaml
 kubectl get scaledobject vllm
 kubectl get hpa
+
+# --- Heavy load, and what it does to the pods
+BENCH_EXEC="kubectl exec deploy/vllm --" BENCH_URL=http://vllm:8000 bench 300 1500    # through the Service
+kubectl get pods -w                                           # in a second terminal
+
+# --- Stop background jobs
+jobs                                        # port-forwards still running from this lab
+kill %1 %2 2>/dev/null; pkill -f "kubectl port-forward"

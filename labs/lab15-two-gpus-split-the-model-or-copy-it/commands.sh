@@ -2,7 +2,7 @@
 # The commands from the book, in the book's order. Run them one step at a time as the book
 # explains, checking each result; this is not a script to run in one go.
 
-# --- Read the topology (Section 13.5)
+# --- Read the topology (Section 5.1)
 nvidia-smi topo -m
 
 # --- Build NCCL tests and run an all-reduce across both GPUs
@@ -36,6 +36,7 @@ docker run -d --name vllmawq --gpus '"device=0"' --ipc=host -p 127.0.0.1:8000:80
   vllm/vllm-openai:v0.30.0 \
   --model Qwen/Qwen2.5-32B-Instruct-AWQ --served-model-name chat \
   --max-model-len 8192 --gpu-memory-utilization 0.90
+docker logs -f vllmawq     # wait for 'Application startup complete', then press Ctrl+C
 # then repeat the benchmark loop above, changing two things:
 #   docker exec vllmawq ...   and   --tokenizer Qwen/Qwen2.5-32B-Instruct-AWQ
 
@@ -63,6 +64,7 @@ docker run -d --name split7 --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface vllm/vllm-openai:v0.30.0 \
   --model Qwen/Qwen2.5-7B-Instruct --served-model-name chat --max-model-len 8192 \
   --tensor-parallel-size 2
+docker logs -f split7      # wait for 'Application startup complete', then press Ctrl+C
 docker exec split7 vllm bench serve --backend openai-chat --endpoint /v1/chat/completions \
     --base-url http://localhost:8000 --model chat --tokenizer Qwen/Qwen2.5-7B-Instruct \
     --dataset-name random --random-input-len 2000 --random-output-len 300 \
