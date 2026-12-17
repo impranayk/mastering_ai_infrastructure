@@ -21,7 +21,7 @@ def retrieve(question, k=TOP_K, pool=20):
                           (question, pool)).fetchall()
     scores, rows = {}, {}
     for ranked in (vec, kw):                       # reciprocal rank fusion
-        for rank, row in enumerate(ranked):
+        for rank, row in enumerate(ranked, 1):
             scores[row[0]] = scores.get(row[0], 0) + 1 / (60 + rank)
             rows[row[0]] = row
     best = sorted(scores, key=scores.get, reverse=True)[:k]

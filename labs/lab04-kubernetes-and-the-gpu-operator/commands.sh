@@ -3,6 +3,8 @@
 # explains, checking each result; this is not a script to run in one go.
 
 # --- Single-node k3s (1.36 is pinned because KEDA 2.21 is tested up to 1.36)
+# only if you turned on ufw in Lab 0: let the cluster's own traffic through
+# sudo ufw allow from 10.42.0.0/16 && sudo ufw allow from 10.43.0.0/16
 docker rm -f vllm                  # free the GPU: the Lab 2 and 3 container still holds it
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.36.5+k3s1" \
   INSTALL_K3S_EXEC="--write-kubeconfig-mode 644 --default-runtime nvidia" sh -

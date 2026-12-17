@@ -50,6 +50,7 @@ kubectl port-forward svc/qwen-predictor 8000:80 &      # check the service name 
 pkill -f "port-forward svc/qwen-predictor"
 kubectl delete inferenceservice qwen
 kubectl scale deploy/vllm --replicas=1
+kubectl rollout status deploy/vllm --timeout 15m   # wait until it is ready
 helm repo add kedacore https://kedacore.github.io/charts --force-update
 helm install keda kedacore/keda -n keda --create-namespace --version 2.21.0 --wait
 kubectl apply -f vllm-servicemonitor.yaml

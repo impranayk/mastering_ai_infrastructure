@@ -3,5 +3,5 @@ ssh -i $HOME\.ssh\gpu-lab -N `
   -L 9090:localhost:9090 -L 4000:localhost:4000 `
   ubuntu@<vm-ip>
 
-# copy files from the VM to the current folder (used at the end of each session)
-scp -i $HOME\.ssh\gpu-lab "ubuntu@<vm-ip>:~/lab-logs/*" .
+# copy the files in ~/lab from the VM to the current folder (at the end of each session)
+scp -i $HOME\.ssh\gpu-lab "ubuntu@<vm-ip>:~/lab/*" .

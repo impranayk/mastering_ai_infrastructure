@@ -24,6 +24,7 @@ kubectl apply -f drill2.yaml
 kubectl get pods -l app=vllm -w                  # watch it crash-loop, then Ctrl+C
 kubectl logs deploy/vllm --previous | grep -i error
 kubectl apply -f vllm-deploy.yaml                # then restore, before drill 3
+kubectl rollout status deploy/vllm --timeout 15m   # wait until it is ready
 
 # drill 3: overload at 4 x goodput (32 users if your goodput concurrency was 8)
 BENCH_EXEC="kubectl exec deploy/vllm --" bench 32 640

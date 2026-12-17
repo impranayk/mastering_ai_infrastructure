@@ -2,6 +2,16 @@
 
 Changes to tools and versions after the book went to print, and corrections to the labs. Newest first.
 
+## Corrections: Labs 0, 4, 5, 8, 11 and 12, and the alert rules in Section 15.2
+
+- **Lab 0:** the Windows copy command used a folder that the labs never create. It now copies `~/lab/*`.
+- **Lab 4:** if you turned on ufw in Lab 0, allow the cluster's own traffic before you install k3s: `sudo ufw allow from 10.42.0.0/16 && sudo ufw allow from 10.43.0.0/16`.
+- **Labs 5 and 11:** wait for the model server to be ready before each load test.
+- **Lab 8:** `app.py` now counts search ranks from 1, as the text explains. The order of the results hardly changes.
+- **Lab 12:** repeat only section 4.1 of Lab 4 (k3s and Helm). Section 12.3 installs the GPU Operator itself.
+- **Section 15.2, alert rules:** add `labels: {release: kube-prometheus-stack}` to the PrometheusRule metadata. Without it, the Lab 4 installation ignores the rules and shows no error.
+- **Section 22.7:** the last vLLM version with `-cu129` images is v0.32.
+
 ## Steps that were easy to miss: Labs 0, 4, 8, 11, 12, 14 and 15
 
 - **Lab 0:** clone this repository on the VM and work in one folder, `~/lab`. Later labs reuse files from earlier ones.
